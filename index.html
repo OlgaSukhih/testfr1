@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A1: Шпаргалки и тест</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --text: #213a63;
+      --muted: #5f6f89;
+      --chip-bg: #f9fafc;
+      --chip-border: #cfd8ea;
+      --shadow: 0 10px 24px rgba(46, 75, 120, 0.08);
+      --card-purple: #e8e4f5;
+      --card-green: #e4f0e6;
+      --card-blue: #e6eef7;
+      --card-beige: #f4eddc;
+      --purple-border: #cfc6ee;
+      --green-border: #c8e3cd;
+      --blue-border: #c8dbef;
+      --beige-border: #e4d4aa;
+      --ok: #1f8b4c;
+      --bad: #c84747;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 18px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 38px;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    h2 {
+      margin: 0 0 18px;
+      font-size: 28px;
+      color: var(--text);
+    }
+
+    .intro {
+      margin: 0 0 26px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .cheats-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .card {
+      border-radius: 24px;
+      padding: 22px 20px 18px;
+      border: 2px dashed;
+      min-height: 420px;
+      box-shadow: var(--shadow);
+    }
+
+    .purple { background: var(--card-purple); border-color: var(--purple-border); }
+    .green { background: var(--card-green); border-color: var(--green-border); }
+    .blue { background: var(--card-blue); border-color: var(--blue-border); }
+    .beige { background: var(--card-beige); border-color: var(--beige-border); }
+
+    .card h3 {
+      margin: 0 0 18px;
+      font-size: 20px;
+      line-height: 1.25;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 15px;
+    }
+
+    .card strong {
+      color: #182f57;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 10px;
+      margin: 12px 0 18px;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      border: 1.5px solid var(--chip-border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      box-shadow: 0 3px 8px rgba(70, 90, 130, 0.04);
+    }
+
+    .section {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .task {
+      border: 1px solid #e2e7f0;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: #fcfcfe;
+    }
+
+    .task h3 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .task p.instructions {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .items {
+      display: grid;
+      gap: 12px;
+    }
+
+    label.item, .match-row, .sentence-row {
+      display: block;
+      padding: 12px 14px;
+      background: #f7f9fc;
+      border-radius: 16px;
+      border: 1px solid #e3e8f2;
+    }
+
+    input[type="text"], select {
+      border: 1.5px solid #cfd8ea;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+    }
+
+    select { min-width: 180px; }
+    input.short { width: 160px; }
+    input.medium { width: 220px; }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .word-bank span {
+      padding: 8px 12px;
+      background: #eef3fb;
+      border: 1px solid #d2dbee;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .inline-select {
+      margin: 0 6px;
+      min-width: 180px;
+    }
+
+    .check-btn {
+      display: inline-block;
+      margin-top: 12px;
+      background: #294d86;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .result {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .result.show { display: block; }
+    .good { background: #e6f6ec; color: var(--ok); }
+    .bad { background: #fdeaea; color: var(--bad); }
+
+    .correct {
+      border-color: #9ed0af !important;
+      background: #eef9f1 !important;
+    }
+
+    .incorrect {
+      border-color: #efb0b0 !important;
+      background: #fff1f1 !important;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    @media (max-width: 1100px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 32px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      select, input.short, input.medium { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>A1: Шпаргалки и тест</h1>
+    <p class="intro">В начале — короткие шпаргалки, затем 5 разных заданий по темам: clothes and jobs, want to, Present Simple / Present Continuous, must / mustn't.</p>
+
+    <div class="cheats-title">Шпаргалки</div>
+
+    <section class="cards">
+      <div class="card purple">
+        <h3>1. Clothes and jobs</h3>
+        <p><strong>Clothes</strong> = одежда, которую мы носим.</p>
+        <div class="chips">
+          <span class="chip">socks</span>
+          <span class="chip">trousers</span>
+          <span class="chip">skirt</span>
+          <span class="chip">coat</span>
+          <span class="chip">jacket</span>
+          <span class="chip">dress</span>
+          <span class="chip">shirt</span>
+          <span class="chip">jumper</span>
+          <span class="chip">shorts</span>
+          <span class="chip">trainers</span>
+        </div>
+        <p><strong>Jobs</strong> = профессии, работа людей.</p>
+        <div class="chips">
+          <span class="chip">teacher</span>
+          <span class="chip">doctor</span>
+          <span class="chip">pilot</span>
+          <span class="chip">chef</span>
+          <span class="chip">vet</span>
+          <span class="chip">reporter</span>
+          <span class="chip">musician</span>
+          <span class="chip">photographer</span>
+          <span class="chip">dancer</span>
+          <span class="chip">politician</span>
+        </div>
+        <p><strong>Examples:</strong></p>
+        <div class="chips">
+          <span class="chip">She is wearing a coat.</span>
+          <span class="chip">My mum is a doctor.</span>
+          <span class="chip">He has got black trainers.</span>
+        </div>
+      </div>
+
+      <div class="card green">
+        <h3>2. Want to</h3>
+        <p>Используй <strong>want to</strong>, когда говоришь, что ты <strong>хочешь сделать</strong>.</p>
+        <p>После <strong>want to</strong> ставим глагол.</p>
+        <div class="chips">
+          <span class="chip">I want to be a pilot.</span>
+          <span class="chip">I want to fly planes.</span>
+          <span class="chip">I want to help people.</span>
+        </div>
+        <p><strong>Ideas:</strong></p>
+        <p>be a doctor / take photos / play in concerts / meet interesting people / dance in ballet</p>
+        <p><strong>Remember:</strong></p>
+        <div class="chips">
+          <span class="chip">I want to cook.</span>
+          <span class="chip">She wants to sing.</span>
+        </div>
+      </div>
+
+      <div class="card blue">
+        <h3>3. Present Simple / Present Continuous</h3>
+        <p><strong>Present Simple</strong> — для того, что происходит <strong>обычно, регулярно, каждый день</strong>.</p>
+        <div class="chips">
+          <span class="chip">I play football every day.</span>
+        </div>
+        <p><strong>Present Continuous</strong> — для того, что происходит <strong>сейчас, в данный момент</strong>.</p>
+        <div class="chips">
+          <span class="chip">I am playing football now.</span>
+        </div>
+        <p><strong>Формы:</strong></p>
+        <p>I + am<br>he / she / it + is<br>we / you / they + are</p>
+        <p><strong>ing-form:</strong></p>
+        <p>play → playing, dance → dancing, fly → flying</p>
+      </div>
+
+      <div class="card beige">
+        <h3>4. Must / mustn't</h3>
+        <p><strong>must</strong> = нужно, надо, обязан</p>
+        <div class="chips">
+          <span class="chip">You must eat breakfast.</span>
+        </div>
+        <p><strong>mustn't</strong> = нельзя, не должен</p>
+        <div class="chips">
+          <span class="chip">You mustn't go to bed late.</span>
+        </div>
+        <p>Часто используем для правил, здоровья, школы, дома.</p>
+        <p><strong>Examples:</strong></p>
+        <div class="chips">
+          <span class="chip">You must do your homework.</span>
+          <span class="chip">You mustn't run in class.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Тест</h2>
+
+      <div class="task" id="task1">
+        <h3>1. Choose the correct word</h3>
+        <p class="instructions">Выбери правильное слово.</p>
+        <div class="items">
+          <label class="item">1. A doctor works in a
+            <select data-answer="hospital">
+              <option value="">Choose...</option>
+              <option>hospital</option>
+              <option>concert</option>
+              <option>camera</option>
+            </select>
+          </label>
+          <label class="item">2. You wear these on your feet:
+            <select data-answer="socks">
+              <option value="">Choose...</option>
+              <option>coat</option>
+              <option>socks</option>
+              <option>shirt</option>
+            </select>
+          </label>
+          <label class="item">3. A person who cooks food is a
+            <select data-answer="chef">
+              <option value="">Choose...</option>
+              <option>pilot</option>
+              <option>chef</option>
+              <option>reporter</option>
+            </select>
+          </label>
+          <label class="item">4. You wear this when it is cold:
+            <select data-answer="jacket">
+              <option value="">Choose...</option>
+              <option>jacket</option>
+              <option>shorts</option>
+              <option>skirt</option>
+            </select>
+          </label>
+          <label class="item">5. A photographer takes
+            <select data-answer="photos">
+              <option value="">Choose...</option>
+              <option>planes</option>
+              <option>photos</option>
+              <option>soup</option>
+            </select>
+          </label>
+        </div>
+        <button class="check-btn" onclick="checkSelectTask('task1')">Проверить</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="task" id="task2">
+        <h3>2. Complete with want to</h3>
+        <p class="instructions">Вставь <strong>want to</strong> или <strong>wants to</strong>.</p>
+        <div class="items">
+          <label class="item">1. I <input class="short" type="text" data-answer="want to"> be a vet.</label>
+          <label class="item">2. She <input class="short" type="text" data-answer="wants to"> dance.</label>
+          <label class="item">3. We <input class="short" type="text" data-answer="want to"> play in a band.</label>
+          <label class="item">4. My brother <input class="short" type="text" data-answer="wants to"> fly planes.</label>
+          <label class="item">5. They <input class="short" type="text" data-answer="want to"> help animals.</label>
+        </div>
+        <button class="check-btn" onclick="checkInputTask('task2')">Проверить</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="task" id="task3">
+        <h3>3. Present Simple or Present Continuous?</h3>
+        <p class="instructions">Выбери правильную форму (12 предложений: утверждения, отрицания и вопросы).</p>
+        <div class="items">
+          <div class="sentence-row">1. Tom usually
+            <select class="inline-select" data-answer="walks">
+              <option value="">Choose...</option>
+              <option>is walking</option>
+              <option>walks</option>
+            </select>
+            to school.
+          </div>
+          <div class="sentence-row">2. Look! The baby
+            <select class="inline-select" data-answer="is sleeping">
+              <option value="">Choose...</option>
+              <option>sleeps</option>
+              <option>is sleeping</option>
+            </select>
+            now.
+          </div>
+          <div class="sentence-row">3. My parents
+            <select class="inline-select" data-answer="work">
+              <option value="">Choose...</option>
+              <option>work</option>
+              <option>are working</option>
+            </select>
+            every day.
+          </div>
+          <div class="sentence-row">4. I
+            <select class="inline-select" data-answer="am wearing">
+              <option value="">Choose...</option>
+              <option>wear</option>
+              <option>am wearing</option>
+            </select>
+            my new coat at the moment.
+          </div>
+          <div class="sentence-row">5. Kate often
+            <select class="inline-select" data-answer="plays">
+              <option value="">Choose...</option>
+              <option>is playing</option>
+              <option>plays</option>
+            </select>
+            the piano.
+          </div>
+          <div class="sentence-row">6. He
+            <select class="inline-select" data-answer="doesn't like">
+              <option value="">Choose...</option>
+              <option>isn't liking</option>
+              <option>doesn't like</option>
+            </select>
+            coffee.
+          </div>
+          <div class="sentence-row">7. We
+            <select class="inline-select" data-answer="aren't watching">
+              <option value="">Choose...</option>
+              <option>don't watch</option>
+              <option>aren't watching</option>
+            </select>
+            TV now.
+          </div>
+          <div class="sentence-row">8.
+            <select class="inline-select" data-answer="Do you play">
+              <option value="">Choose...</option>
+              <option>Are you playing</option>
+              <option>Do you play</option>
+            </select>
+            football every day?
+          </div>
+          <div class="sentence-row">9.
+            <select class="inline-select" data-answer="Is she reading">
+              <option value="">Choose...</option>
+              <option>Does she read</option>
+              <option>Is she reading</option>
+            </select>
+            a book now?
+          </div>
+          <div class="sentence-row">10. I
+            <select class="inline-select" data-answer="don't understand">
+              <option value="">Choose...</option>
+              <option>am not understanding</option>
+              <option>don't understand</option>
+            </select>
+            this task.
+          </div>
+          <div class="sentence-row">11. They
+            <select class="inline-select" data-answer="are playing">
+              <option value="">Choose...</option>
+              <option>play</option>
+              <option>are playing</option>
+            </select>
+            outside now.
+          </div>
+          <div class="sentence-row">12.
+            <select class="inline-select" data-answer="Do they work">
+              <option value="">Choose...</option>
+              <option>Are they working</option>
+              <option>Do they work</option>
+            </select>
+            on Sundays?
+          </div>
+        </div>
+        <button class="check-btn" onclick="checkSelectTask('task3')">Проверить</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="task" id="task4">
+        <h3>4. Match the rule</h3>
+        <p class="instructions">Выбери <strong>must</strong> или <strong>mustn't</strong>.</p>
+        <div class="items">
+          <label class="match-row">1. You <select data-answer="must"><option value="">Choose...</option><option>must</option><option>mustn't</option></select> wash your hands before lunch.</label>
+          <label class="match-row">2. You <select data-answer="mustn't"><option value="">Choose...</option><option>must</option><option>mustn't</option></select> run in the classroom.</label>
+          <label class="match-row">3. You <select data-answer="must"><option value="">Choose...</option><option>must</option><option>mustn't</option></select> listen to your teacher.</label>
+          <label class="match-row">4. You <select data-answer="mustn't"><option value="">Choose...</option><option>must</option><option>mustn't</option></select> go to bed very late.</label>
+          <label class="match-row">5. You <select data-answer="must"><option value="">Choose...</option><option>must</option><option>mustn't</option></select> eat fruit and vegetables.</label>
+        </div>
+        <button class="check-btn" onclick="checkSelectTask('task4')">Проверить</button>
+        <div class="result"></div>
+      </div>
+
+      <div class="task" id="task5">
+        <h3>5. Mixed mini-test</h3>
+        <p class="instructions">Используй слова из банка и заполни пропуски. Здесь 12 предложений.</p>
+        <div class="word-bank">
+          <span>doctor</span>
+          <span>shirt</span>
+          <span>want to</span>
+          <span>is playing</span>
+          <span>mustn't</span>
+          <span>teacher</span>
+          <span>coat</span>
+          <span>wants to</span>
+          <span>are eating</span>
+          <span>must</span>
+          <span>pilot</span>
+          <span>shoes</span>
+        </div>
+        <div class="items">
+          <label class="item">1. My dad is a <input class="medium" type="text" data-answer="doctor">.</label>
+          <label class="item">2. I am wearing a blue <input class="medium" type="text" data-answer="shirt">.</label>
+          <label class="item">3. We <input class="medium" type="text" data-answer="want to"> be musicians.</label>
+          <label class="item">4. Look! Sam <input class="medium" type="text" data-answer="is playing"> football now.</label>
+          <label class="item">5. You <input class="medium" type="text" data-answer="mustn't"> eat in the library.</label>
+          <label class="item">6. My mum is a <input class="medium" type="text" data-answer="teacher">.</label>
+          <label class="item">7. It is cold. I wear a <input class="medium" type="text" data-answer="coat">.</label>
+          <label class="item">8. She <input class="medium" type="text" data-answer="wants to"> be a dancer.</label>
+          <label class="item">9. They <input class="medium" type="text" data-answer="are eating"> dinner now.</label>
+          <label class="item">10. You <input class="medium" type="text" data-answer="must"> do your homework.</label>
+          <label class="item">11. He is a <input class="medium" type="text" data-answer="pilot">.</label>
+          <label class="item">12. I have new <input class="medium" type="text" data-answer="shoes">.</label>
+        </div>
+        <button class="check-btn" onclick="checkInputTask('task5')">Проверить</button>
+        <div class="result"></div>
+      </div>
+
+      <p class="footer-note">Все задания можно проверять прямо на странице.</p>
+    </section>
+  </div>
+
+  <script>
+    function normalize(str) {
+      return str.trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function showResult(task, score, total) {
+      const result = task.querySelector('.result');
+      result.classList.add('show');
+      result.classList.remove('good', 'bad');
+      result.textContent = `Результат: ${score} / ${total}`;
+      result.classList.add(score === total ? 'good' : 'bad');
+    }
+
+    function markField(field, isCorrect) {
+      field.classList.remove('correct', 'incorrect');
+      field.classList.add(isCorrect ? 'correct' : 'incorrect');
+    }
+
+    function checkSelectTask(taskId) {
+      const task = document.getElementById(taskId);
+      const fields = task.querySelectorAll('select[data-answer]');
+      let score = 0;
+
+      fields.forEach(field => {
+        const correct = normalize(field.dataset.answer);
+        const value = normalize(field.value);
+        const isCorrect = value === correct;
+        if (isCorrect) score++;
+        markField(field, isCorrect);
+      });
+
+      showResult(task, score, fields.length);
+    }
+
+    function checkInputTask(taskId) {
+      const task = document.getElementById(taskId);
+      const fields = task.querySelectorAll('input[data-answer]');
+      let score = 0;
+
+      fields.forEach(field => {
+        const correct = normalize(field.dataset.answer);
+        const value = normalize(field.value);
+        const isCorrect = value === correct;
+        if (isCorrect) score++;
+        markField(field, isCorrect);
+      });
+
+      showResult(task, score, fields.length);
+    }
+  </script>
+</body>
+</html>
